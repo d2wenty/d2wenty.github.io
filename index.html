@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>D2wenty™ Duel</title>
-<link rel="icon" href="icon.png">
+<link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#5a1621">
@@ -311,29 +311,26 @@ button.pulse{border-color:var(--brass);animation:btnpulse 1.6s ease-in-out infin
 
 <main class="screen" id="saveapp" hidden>
   <div class="ihead"><h2>Save as an app</h2><button class="x ghost" data-close="menu" aria-label="Close and go to the main menu">✕</button></div>
-  <p class="note">Put D2wenty™ on your home screen with its own logo, like a real app. Takes about two minutes.</p>
+  <p class="note">Put D2wenty™ on your home screen with its own logo. It opens full screen like a real app and works offline after your first game.</p>
   <div class="appicon"><img src="icon.png" alt="D2wenty app icon" width="160" height="160"></div>
-  <div class="inrow center"><button class="gold" id="iconDl" hidden>Download the icon</button></div>
-  <p class="note center" id="iconMsg">Press and hold the icon to save it: choose Download image on Android, or Save to Photos on iPhone.</p>
+  <div class="inrow center"><button class="gold" id="installBtn" hidden>Install D2wenty™</button></div>
+  <p class="note center" id="installMsg" aria-live="polite"></p>
+  <h3>Android (Chrome)</h3>
+  <ol class="steps">
+    <li><b>Tap Install</b> above if you see the button. Otherwise:</li>
+    <li><b>Open the menu.</b> Tap the <b>⋮</b> in the top-right corner of Chrome.</li>
+    <li><b>Install it.</b> Tap <i>Install app</i> (or <i>Add to Home screen</i>), then <i>Install</i>.</li>
+  </ol>
+  <h3>iPhone (Safari)</h3>
+  <ol class="steps">
+    <li><b>Open this page in Safari.</b></li>
+    <li><b>Tap Share</b>, the square with an arrow pointing up.</li>
+    <li><b>Add it.</b> Scroll down, tap <i>Add to Home Screen</i>, then <i>Add</i>.</li>
+  </ol>
+  <h3>Keep your career safe</h3>
+  <p class="note">Careers are saved on this phone. Deleting the app or clearing your browser's data erases them. Before you switch phones or clean up, open Career → Switch player and copy your save code somewhere safe.</p>
   <div class="inrow"><input id="appUrl" readonly aria-label="Game link"><button id="appCopy">Copy link</button></div>
   <p class="note" id="appMsg" aria-live="polite"></p>
-  <h3>Android</h3>
-  <ol class="steps">
-    <li><b>Save the icon</b> to your phone (see above).</li>
-    <li><b>Get the app.</b> Open the Play Store, search “Shortcut Maker” and install the free one by Rushikesh Kamewar.</li>
-    <li><b>Make the shortcut.</b> Open Shortcut Maker and pick <i>Website</i>. Paste the game link, change the label to D2wenty™, then tap the icon and choose the D2wenty icon from your gallery.</li>
-    <li><b>Add it.</b> Tap Create. If your phone asks, allow it to add the shortcut to your home screen.</li>
-  </ol>
-  <p class="note">Android may put a small badge in the corner of the icon. That's normal.</p>
-  <h3>iPhone</h3>
-  <ol class="steps">
-    <li><b>Save the icon</b> to your Photos (see above).</li>
-    <li><b>Open the Shortcuts app.</b> It comes with your iPhone; if you deleted it, it's free in the App Store.</li>
-    <li><b>Make the shortcut.</b> Tap <b>+</b>, then search the actions for “Open URLs” and add it. Tap the URL field and paste the game link.</li>
-    <li><b>Name it.</b> Tap the shortcut's name at the top and rename it D2wenty™.</li>
-    <li><b>Add it.</b> Tap the Share button (or the menu by the name) and choose <i>Add to Home Screen</i>. Tap the small icon, choose <i>Choose Photo</i>, pick the D2wenty icon, then tap Add.</li>
-  </ol>
-  <p class="note">Menus can differ slightly between phone models and software versions. On iPhone, the Shortcuts app may flash for a moment before the game opens.</p>
 </main>
 
 <main class="screen" id="about" hidden>
@@ -767,10 +764,10 @@ $('#mPlay').onclick=showSetup;$('#mTut').onclick=()=>runTut(0);
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#confirm').hidden)$('#cfStay').click();else if(!$('#setup').hidden)$('#cancelSetup').click();else if(nav.mode==='scenes')openInv();else if(nav.mode==='inv'||nav.mode==='badges')openHub();else if(nav.mode!=='menu')guard(goMenu)});
 
 /* ---------- career mode ---------- */
-// SHARE LINK: on your own site (like GitHub Pages) the Share button uses that site's address automatically.
-// Inside claude.ai it falls back to the Bitly link. To force one link everywhere, put it in FIXED_SHARE_URL, e.g. 'https://bit.ly/xxxx'.
+// SHARE LINK: the Share button uses this site's own address automatically.
+// To share a different link instead (like a Bitly), put it between the quotes, e.g. 'https://bit.ly/xxxx'.
 const FIXED_SHARE_URL='';
-const SHARE_URL=FIXED_SHARE_URL||((()=>{try{const h=location.hostname;if(location.protocol==='https:'&&window.top===window&&!/claude|anthropic/.test(h))return location.origin+location.pathname.replace(/index\.html$/,'')}catch(e){}return ''})()||'https://bit.ly/4ARdrqJ');
+const SHARE_URL=FIXED_SHARE_URL||(location.origin+location.pathname.replace(/index\.html$/,''));
 const TIERS=[25,50,100,250,500,1000];
 const DEF_DIE={id:'std',name:'Parchment',tier:'Starter',a:'#fbf0d2',b:'#d9c08a',edge:'#c9a24a',line:'#a88540',ink:'#2a0b11',fx:''};
 const GOLD={id:'gold',name:'Gilded Crown',tier:'7-win streak',a:'#fff6c2',m:'#f2c23a',b:'#a8740a',edge:'#fff0a0',line:'#8a5a00',ink:'#3a2400',fx:'gold'};
@@ -1444,18 +1441,18 @@ $('#mShare').onclick=()=>{const p=$('#sharePanel');p.hidden=!p.hidden;$('#shareU
 $('#shareCopy').onclick=async()=>{const t=$('#shareUrl');try{await navigator.clipboard.writeText(t.value);$('#shareMsg').textContent='Link copied. Thanks for spreading D2wenty™!'}catch(e){t.select();$('#shareMsg').textContent='Copy was blocked. The link is selected: copy it by hand.'}};
 $('#mCar').onclick=openCareerSelect;
 $('#mApp').onclick=()=>{stop();nav={mode:'saveapp'};screen('saveapp');$('#appUrl').value=SHARE_URL;$('#appMsg').textContent='';
-  (async()=>{try{if(!window.claude||!window.claude.use)return;const d=await window.claude.use('downloads');if(!d)return;const b=$('#iconDl');b.hidden=false;
-    b.onclick=async()=>{try{const blob=await(await fetch('icon.png')).blob();await d.save({filename:'D2wenty-icon.png',data:blob});$('#iconMsg').textContent='Icon saved. Check your Downloads or Photos.'}catch(e){$('#iconMsg').textContent='The download did not go through. Press and hold the icon to save it instead.'}}}catch(e){}})()};
+  $('#installBtn').hidden=!window.__d2wInstall;$('#installMsg').textContent=window.matchMedia&&matchMedia('(display-mode: standalone)').matches?'You are already playing the installed app.':''};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__d2wInstall=e;const b=$('#installBtn');if(b)b.hidden=false;const m=$('#mInstall');if(m){m.hidden=false;m.onclick=()=>$('#installBtn').click()}});
+addEventListener('appinstalled',()=>{window.__d2wInstall=null;$('#mInstall').hidden=true;const b=$('#installBtn');if(b)b.hidden=true;const m=$('#installMsg');if(m)m.textContent='Installed! Look for D2wenty™ on your home screen.'});
+$('#installBtn').onclick=async()=>{const e=window.__d2wInstall;if(!e)return;e.prompt();try{await e.userChoice}catch(x){}window.__d2wInstall=null;$('#installBtn').hidden=true;$('#mInstall').hidden=true};
 $('#appCopy').onclick=async()=>{const t=$('#appUrl');try{await navigator.clipboard.writeText(t.value);$('#appMsg').textContent='Link copied.'}catch(e){t.select();$('#appMsg').textContent='Copy was blocked. The link is selected: copy it by hand.'}};
 $('#mAbout').onclick=()=>{stop();nav={mode:'about'};screen('about')};
 
 setSkin(DEF_DIE);setCoin('H');
-(async()=>{try{if(!window.claude||!window.claude.use)return;const d=await window.claude.use('desktop');if(!d)return;
-  if(d.app&&d.app.dock){const b=await(await fetch('icon.png')).blob();const url=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});d.app.dock.setIcon(url).catch(()=>{})}
-  else if(d.install&&(await d.install.state())==='available'){const b=$('#mInstall');b.hidden=false;b.onclick=()=>d.install.request().then(r=>{if(r==='installed')b.hidden=true}).catch(()=>{})}}catch(e){}})();
 goMenu();
 }
 </script>
-<script>if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+<script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
 </body>
 </html>
