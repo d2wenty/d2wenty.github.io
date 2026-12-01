@@ -15,6 +15,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Limelight&family=Rye&family=Josefin+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
+/* no accidental text selection, long-press menus or double-tap zoom during play; text fields stay selectable */
+html{touch-action:manipulation}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+img,svg{-webkit-user-drag:none}
+
 /* VOICE: a parlour duel, played across one phone, rules enforced fairly and fast
    IDEA: a deco card table: two life ledgers facing a brass-framed felt where the die lands
    PICTURE: the d20 and coin, large, centre stage, with the rule card beneath
@@ -764,10 +770,15 @@ $('#mPlay').onclick=showSetup;$('#mTut').onclick=()=>runTut(0);
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#confirm').hidden)$('#cfStay').click();else if(!$('#setup').hidden)$('#cancelSetup').click();else if(nav.mode==='scenes')openInv();else if(nav.mode==='inv'||nav.mode==='badges')openHub();else if(nav.mode!=='menu')guard(goMenu)});
 
 /* ---------- career mode ---------- */
-// SHARE LINK: the Share button uses this site's own address automatically.
-// To share a different link instead (like a Bitly), put it between the quotes, e.g. 'https://bit.ly/xxxx'.
+// GOOGLE PLAY LINK: once D2wenty is live on Google Play, paste its store link between the quotes, e.g.
+// 'https://play.google.com/store/apps/details?id=io.github.d2wenty.app'
+// Then Share sends people to the Play Store, and the website's "Save this as an App!" link becomes "Get it on Google Play".
+const PLAY_URL='';
+// SHARE LINK: to share some other link instead (like a Bitly), put it between these quotes.
 const FIXED_SHARE_URL='';
-const SHARE_URL=FIXED_SHARE_URL||(location.origin+location.pathname.replace(/index\.html$/,''));
+const SHARE_URL=FIXED_SHARE_URL||PLAY_URL||(location.origin+location.pathname.replace(/index\.html$/,''));
+// Running as the installed app (from Google Play or a home-screen install)? Then hide the install options.
+const IS_APP=(()=>{try{return matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true||document.referrer.startsWith('android-app://')}catch(e){return false}})();
 const TIERS=[25,50,100,250,500,1000];
 const DEF_DIE={id:'std',name:'Parchment',tier:'Starter',a:'#fbf0d2',b:'#d9c08a',edge:'#c9a24a',line:'#a88540',ink:'#2a0b11',fx:''};
 const GOLD={id:'gold',name:'Gilded Crown',tier:'7-win streak',a:'#fff6c2',m:'#f2c23a',b:'#a8740a',edge:'#fff0a0',line:'#8a5a00',ink:'#3a2400',fx:'gold'};
@@ -1440,9 +1451,11 @@ $('#toScenes').onclick=openScenes;
 $('#mShare').onclick=()=>{const p=$('#sharePanel');p.hidden=!p.hidden;$('#shareUrl').value=SHARE_URL;$('#shareMsg').textContent=''};
 $('#shareCopy').onclick=async()=>{const t=$('#shareUrl');try{await navigator.clipboard.writeText(t.value);$('#shareMsg').textContent='Link copied. Thanks for spreading D2wenty™!'}catch(e){t.select();$('#shareMsg').textContent='Copy was blocked. The link is selected: copy it by hand.'}};
 $('#mCar').onclick=openCareerSelect;
-$('#mApp').onclick=()=>{stop();nav={mode:'saveapp'};screen('saveapp');$('#appUrl').value=SHARE_URL;$('#appMsg').textContent='';
+if(IS_APP){$('#mApp').hidden=true;$('#mInstall').hidden=true}
+else if(PLAY_URL){$('#mApp').textContent='Get it on Google Play';$('#mApp').onclick=()=>{location.href=PLAY_URL}}
+if(!PLAY_URL||IS_APP)$('#mApp').onclick=()=>{stop();nav={mode:'saveapp'};screen('saveapp');$('#appUrl').value=SHARE_URL;$('#appMsg').textContent='';
   $('#installBtn').hidden=!window.__d2wInstall;$('#installMsg').textContent=window.matchMedia&&matchMedia('(display-mode: standalone)').matches?'You are already playing the installed app.':''};
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__d2wInstall=e;const b=$('#installBtn');if(b)b.hidden=false;const m=$('#mInstall');if(m){m.hidden=false;m.onclick=()=>$('#installBtn').click()}});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();if(IS_APP||PLAY_URL)return;window.__d2wInstall=e;const b=$('#installBtn');if(b)b.hidden=false;const m=$('#mInstall');if(m){m.hidden=false;m.onclick=()=>$('#installBtn').click()}});
 addEventListener('appinstalled',()=>{window.__d2wInstall=null;$('#mInstall').hidden=true;const b=$('#installBtn');if(b)b.hidden=true;const m=$('#installMsg');if(m)m.textContent='Installed! Look for D2wenty™ on your home screen.'});
 $('#installBtn').onclick=async()=>{const e=window.__d2wInstall;if(!e)return;e.prompt();try{await e.userChoice}catch(x){}window.__d2wInstall=null;$('#installBtn').hidden=true;$('#mInstall').hidden=true};
 $('#appCopy').onclick=async()=>{const t=$('#appUrl');try{await navigator.clipboard.writeText(t.value);$('#appMsg').textContent='Link copied.'}catch(e){t.select();$('#appMsg').textContent='Copy was blocked. The link is selected: copy it by hand.'}};

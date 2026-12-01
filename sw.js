@@ -1,5 +1,5 @@
 // D2wenty Duel offline support. Bump VERSION whenever you upload a new index.html.
-const VERSION = 'd2wenty-v2';
+const VERSION = 'd2wenty-v4';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
