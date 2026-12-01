@@ -2,7 +2,7 @@
       "relation": ["delegate_permission/common.handle_all_urls"],
       "target": {
         "namespace": "android_app",
-        "package_name": "io.github.d2wenty.twa",
-        "sha256_cert_fingerprints": ["2B:78:A2:79:CE:AE:B5:E6:30:E8:80:A2:E7:2A:C2:6A:8E:9C:CC:BF:68:D8:43:4D:D7:BE:BF:8A:F3:E4:46:98"]
+        "package_name": "io.github.d2wenty.app",
+        "sha256_cert_fingerprints": ["F0:48:D3:E7:06:D3:1C:DF:52:2D:C4:36:16:39:D8:69:90:5A:21:C6:E6:AE:F3:AE:B6:D9:A6:C0:FE:DC:BA:40"]
       }
     }]
