@@ -1,8 +1,8 @@
 [{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "io.github.d2wenty.app",
-        "sha256_cert_fingerprints": ["F0:48:D3:E7:06:D3:1C:DF:52:2D:C4:36:16:39:D8:69:90:5A:21:C6:E6:AE:F3:AE:B6:D9:A6:C0:FE:DC:BA:40"]
-      }
-    }]
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.d2wenty.app",
+    "sha256_cert_fingerprints": ["95:10:B0:5D:7D:38:9B:11:C3:31:89:EB:55:02:E5:C7:C4:96:B2:D9:36:E6:80:8B:38:F4:13:C7:89:3B:F8:25"]
+  }
+}]
