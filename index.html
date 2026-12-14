@@ -74,6 +74,9 @@ body.od .float{animation-duration:.9s}
 #game .prompt{position:sticky;bottom:0;z-index:3}
 body.scenic #game .prompt{background:var(--panel)}
 body.scenic .lastm{background:color-mix(in srgb,var(--bg) 86%,transparent);border-radius:10px;padding:4px 10px;margin:-2px auto 8px;width:fit-content;max-width:100%}
+#rotate{display:none}
+@media (orientation:landscape) and (max-height:540px) and (pointer:coarse){#rotate{display:grid;position:fixed;inset:0;z-index:99;place-items:center;align-content:center;gap:14px;background:var(--bg);color:var(--ink);text-align:center;padding:20px}#rotate svg{width:64px;height:64px;color:var(--brass);animation:tilt 1.6s ease-in-out infinite alternate}#rotate b{font:400 26px/1.1 Limelight,serif;color:var(--brass)}body{overflow:hidden}}
+@keyframes tilt{from{transform:rotate(-90deg)}to{transform:rotate(0)}}
 @keyframes up{0%{transform:translateY(6px);opacity:0}12%{transform:none;opacity:1}75%{transform:none;opacity:1}to{transform:translateY(-14px);opacity:0}}
 .float.d{color:var(--red)}.float.h{color:var(--heal)}
 
@@ -245,6 +248,7 @@ button.pulse{border-color:var(--brass);animation:btnpulse 1.6s ease-in-out infin
 </style>
 </head>
 <body>
+<div id="rotate" role="alert" aria-live="assertive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="10.5" y1="18.5" x2="13.5" y2="18.5"/></svg><b>Turn your phone upright</b><span>D2wenty™ is played in portrait.</span></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf0d2"/><stop offset="1" stop-color="#d9c08a"/></linearGradient>
 <symbol id="d20" viewBox="0 0 100 100"><polygon points="50,6 89,28 89,72 50,94 11,72 11,28" fill="url(#dg)" stroke="#c9a24a" stroke-width="2.5"/>
@@ -575,6 +579,7 @@ const first=()=>{try{live();warm()}catch(e){}window.removeEventListener('pointer
 <script>
 {
 const $=s=>document.querySelector(s);
+try{if(matchMedia('(pointer:coarse)').matches&&screen.orientation&&screen.orientation.lock)screen.orientation.lock('portrait').catch(()=>{})}catch(e){}
 const RULES={1:['Auto-Hit','No flip. Full damage: 1.'],2:['Double Down','Reroll. Chains on repeat 2s.'],3:['Strikeout','Blocker flips up to 3 times. Tails: blocker takes 3 and it ends. Heads: attacker takes 1, and the blocker chooses to keep flipping or bank. Each flip resolves on its own.'],4:['Connect 4','Auto-hits for 4 if your last attack also landed. Otherwise flip as normal.'],5:['High Five','Both players heal 5, but only if you really high-five. Either player may decline.'],6:['Fiddlesticks','Pure dud. No damage, no flip, no cost.'],7:['Lucky Seven','Flip as normal. Damage doubles to 14 if it lands.'],8:['Behind the Eight Ball','No flip. Both players take 4.'],9:['Cloud Nine','Flip as normal for 9. A whiff still heals the attacker 1.'],10:['Perfect 10','Blocker flips twice. Tails on either flip: 10 damage. Two heads: full evade.'],11:['1:1','No flip. Players swap current life totals.'],12:["Baker's Dozen",'Counts as 13 damage. Still needs the flip.'],13:['Whiff','Attack fails. Attacker takes 1.'],14:['Love Hurts','Flip as normal. If it lands, the attacker also takes 2.'],15:['Rock Paper Scissors','Exactly 3 rounds, no replays. Round winner deals 5 to the loser; a tie deals 5 to both. Each round resolves on its own.'],16:['Sweet Sixteen',"Blocker's choice: flip as normal, or take a guaranteed 8."],17:['Blank Check','Blocker picks 2 to 17 damage to take. Attacker takes half, rounded down.'],18:['Royal Tribute','Flip as normal for 18. Both players pay 1 tribute regardless.'],19:['House Always Wins','Lands for 19. Evaded, the attacker still deals 10.'],20:['Nat 20','No flip. Full damage: 20. Legendary.'],
 PYL:['Push Your Luck',"Tre's rule. Once per game, after your turn, roll again. If that doesn't end the game, your opponent rolls an attack: number only, no effect, and you can't block it. Using it forfeits your Last Stand."],
 LS:['Last Stand',"Lola's rule. Once per game, only if you never pushed your luck. When your life hits zero, roll once: an 11 steals the victory. No other roll counts."]};
